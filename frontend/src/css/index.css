@@ -1,0 +1,25 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Bricolage Grotesque", sans-serif;
+    background-color: #100f0f;
+    color: #fff;
+}
+#root {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+}
+.back {
+    position: absolute;
+    top: -35px;
+    left: 50%;
+    height: 120%;
+    transform: translateX(-50%);
+    z-index: -1;
+    opacity: 0
+}
