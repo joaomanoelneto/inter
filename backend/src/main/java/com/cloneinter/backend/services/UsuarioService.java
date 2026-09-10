@@ -1,0 +1,49 @@
+package com.cloneinter.backend.services;
+
+import com.cloneinter.backend.dto.request.LoginRequestDTO;
+import com.cloneinter.backend.dto.request.SignupRequestDTO;
+import com.cloneinter.backend.models.TipoUsuarioEnum;
+import com.cloneinter.backend.models.Usuario;
+import com.cloneinter.backend.repositories.UsuarioRepository;
+import com.cloneinter.backend.security.TokenService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.BadCredentialsException;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.stereotype.Service;
+
+import java.util.Objects;
+
+@Service
+@RequiredArgsConstructor
+public class UsuarioService {
+    private final AuthenticationManager authenticationManager;
+    private final UsuarioRepository repository;
+    private final TokenService tokenService;
+    private final PasswordEncoder passwordEncoder;
+
+
+    public String loginPorDTO(LoginRequestDTO loginDTO) {
+        UsernamePasswordAuthenticationToken usernamePass = new UsernamePasswordAuthenticationToken(loginDTO.username(), loginDTO.senha());
+        Authentication auth = authenticationManager.authenticate(usernamePass);
+        String token = tokenService.gerarToken((Usuario) auth.getPrincipal());
+        return token;
+    }
+
+    public Usuario signupPorDTO(SignupRequestDTO signupDTO) {
+        if (!Objects.equals(signupDTO.senha(), signupDTO.confirmar())) {
+            throw new BadCredentialsException("As senhas não são iguais!");
+        }
+        if (repository.findByUsername(signupDTO.username()).isPresent()) {
+            throw new BadCredentialsException("Já possui usuario com este username!");
+        }
+        String hashPass = passwordEncoder.encode(signupDTO.senha());
+        Usuario usuario = new Usuario();
+        usuario.setUsername(signupDTO.username());
+        usuario.setPassword(hashPass);
+        usuario.setTipo(TipoUsuarioEnum.user);
+        return repository.save(usuario);
+    }
+}

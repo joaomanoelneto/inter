@@ -4,6 +4,10 @@ import styles from '../css/Login.module.css'
 export default function Login() {
     const [senha, setSenha] = useState('')
     const valid = senha.length > 8
+    const reqLogin = (e) => {
+        e.preventDefault()
+        console.log(senha);
+    }
     return (
         <>
         <div className={styles.gradient}></div>
@@ -28,7 +32,7 @@ export default function Login() {
                             </div>
                             <span className={styles.logout}>Trocar</span>
                         </div>
-                        <form className={styles.form}>
+                        <form className={styles.form} onSubmit={reqLogin}>
                             <input type="password" placeholder='Senha' value={senha} onChange={(e) => setSenha(e.target.value)} required/>
                             <button type='submit' disabled={!valid}>Entrar</button>
                             <button type='button'>Esqueci minha senha</button>
