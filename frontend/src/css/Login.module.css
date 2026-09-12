@@ -12,16 +12,6 @@
     width: 83%;
     padding: 4rem 1.8rem;
 }
-
-.icons {
-    display: flex;
-    flex-direction: row;
-    width: 100%;
-    justify-content: end;
-    font-size: 1.7rem;
-    gap: 1.2rem;
-}
-
 .loginItens {
     display: flex;
     flex-wrap: wrap;
@@ -122,19 +112,6 @@
     justify-content: center;
     align-items: center;
     flex-direction: column;
-}
-
-.form input {
-    width: 100%;
-    font-size: 1rem;
-    padding: 1.4rem 1rem;
-    max-width: calc(100% - 2rem);
-    border-radius: 0.5rem;
-    background-color: transparent;
-    border: 1px solid #333;
-    outline: none;
-    color: #fff;
-    margin-bottom: 2rem;
 }
 
 .form button {

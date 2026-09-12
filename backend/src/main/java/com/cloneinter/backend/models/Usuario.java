@@ -24,10 +24,11 @@ public class Usuario implements UserDetails {
     private UUID id;
     private String username;
     private String password;
-    @OneToMany(mappedBy = "usuario")
+    @OneToMany(mappedBy = "usuario", fetch = FetchType.EAGER)
     private List<Chave> chaves;
     @Enumerated(EnumType.STRING)
     private TipoUsuarioEnum tipo;
+    private Double saldo;
 
     @Override
     public Collection<? extends GrantedAuthority> getAuthorities() {

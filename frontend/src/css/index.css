@@ -16,10 +16,10 @@ body {
 }
 .back {
     position: absolute;
-    top: -35px;
+    top: -62px;
     left: 50%;
-    height: 120%;
+    width: 100%;
     transform: translateX(-50%);
     z-index: -1;
-    opacity: 0
+    opacity: 1
 }

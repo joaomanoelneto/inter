@@ -1,22 +1,34 @@
-import { useState  } from 'react'
+import { useEffect, useState  } from 'react'
 import styles from '../css/Login.module.css'
+import Input from '../components/form/Input'
+import Button from '../components/form/Button'
+import api, { authAPi } from '../api'
+import Icons from '../components/generic/Icons'
+import { Link } from 'react-router-dom'
+import LinkCustom from '../components/generic/LinkCustom'
 
 export default function Login() {
     const [senha, setSenha] = useState('')
-    const valid = senha.length > 8
+    const [username, setUsername] = useState('')
+    const valid = senha.length > 4
     const reqLogin = (e) => {
         e.preventDefault()
-        console.log(senha);
+        api.post("/auth/login", {
+            username: username,
+            senha: senha
+        })
+        .then(response => {
+            localStorage.setItem("token", response.data.token)
+            navigation.navigate("/")
+        })
+        .catch(erro => console.error(erro))
     }
     return (
         <>
         <div className={styles.gradient}></div>
             <main className={styles.loginMain}>
 
-                <section className={styles.icons}>
-                    <i className="bx bx-check-shield"></i>
-                    <i className='bx bx-help-circle'></i>
-                </section>
+                <Icons />
                 <section className={styles.loginItens}>
                     <section className={styles.headLogin}>
                         <img src="/logo.png" />
@@ -24,19 +36,13 @@ export default function Login() {
                     </section>
 
                     <section className={styles.loginForm}>
-                        <div className={styles.userDiv}>
-                            <div className={styles.userImg}><img src="/back.png" /></div>
-                            <div className={styles.userDados}>
-                                <span>@035.neto</span>
-                                <span>***.000.000-**</span>
-                            </div>
-                            <span className={styles.logout}>Trocar</span>
-                        </div>
                         <form className={styles.form} onSubmit={reqLogin}>
-                            <input type="password" placeholder='Senha' value={senha} onChange={(e) => setSenha(e.target.value)} required/>
-                            <button type='submit' disabled={!valid}>Entrar</button>
+                            <Input type="text" placeholder='Nome de usuario' value={username} onChange={(e) => setUsername(e.target.value)} required={true}/>
+                            <Input type="password" placeholder='Senha' value={senha} onChange={(e) => setSenha(e.target.value)} required={true}/>
+                            <Button type='submit' disabled={!valid}>Entrar</Button>
                             <button type='button'>Esqueci minha senha</button>
                         </form>
+                        <LinkCustom to='/signup'>Ainda não possuo conta</LinkCustom>
                     </section>
                 </section>
             </main>

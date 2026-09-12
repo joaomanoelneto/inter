@@ -2,6 +2,8 @@ package com.cloneinter.backend.services;
 
 import com.cloneinter.backend.dto.request.LoginRequestDTO;
 import com.cloneinter.backend.dto.request.SignupRequestDTO;
+import com.cloneinter.backend.dto.response.ChaveResponseDTO;
+import com.cloneinter.backend.dto.response.UserResponseDTO;
 import com.cloneinter.backend.models.TipoUsuarioEnum;
 import com.cloneinter.backend.models.Usuario;
 import com.cloneinter.backend.repositories.UsuarioRepository;
@@ -15,6 +17,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.Objects;
+import java.util.Optional;
 
 @Service
 @RequiredArgsConstructor
@@ -44,6 +47,20 @@ public class UsuarioService {
         usuario.setUsername(signupDTO.username());
         usuario.setPassword(hashPass);
         usuario.setTipo(TipoUsuarioEnum.user);
+        usuario.setSaldo(0.0);
         return repository.save(usuario);
+    }
+
+    public Usuario buscarPorUsername(String username) {
+        return repository.findByUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException("Nome de usuario não encontrado"));
+    }
+
+    public UserResponseDTO usuarioParaDTO(Usuario usuario) {
+        return new UserResponseDTO(
+                usuario.getUsername(),
+                usuario.getSaldo(),
+                usuario.getChaves().stream().map(chave -> new ChaveResponseDTO(chave.getTipo(), chave.getChave())).toList()
+        );
     }
 }

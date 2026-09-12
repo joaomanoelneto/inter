@@ -1,0 +1,26 @@
+.icons {
+    width: 100%;
+    max-width: 105px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: row;
+    background-color: #16181b;
+    border-radius: 100rem;
+    padding: 0.2rem;
+}
+.icons div {
+    width: 45%;
+    border-radius: 1000rem;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    aspect-ratio: 1 !important;
+}
+.icons img {
+    width: 50%;
+}
+
+.select {
+    background-color: rgba(0, 0, 0, 0.5);
+}

@@ -1,0 +1,12 @@
+.input {
+    width: 100%;
+    font-size: 1rem;
+    padding: 1.4rem 1rem;
+    max-width: calc(100% - 2.2rem);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    border: 1px solid #333;
+    outline: none;
+    color: #fff;
+    margin-bottom: 2rem;
+}

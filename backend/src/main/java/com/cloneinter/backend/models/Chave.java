@@ -20,4 +20,5 @@ public class Chave {
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
     private String chave;
+    private TiposChaves tipo;
 }

@@ -1,0 +1,8 @@
+.icons {
+    display: flex;
+    flex-direction: row;
+    margin-left: auto;
+    justify-content: end;
+    font-size: 1.7rem;
+    gap: 1.2rem;
+}
