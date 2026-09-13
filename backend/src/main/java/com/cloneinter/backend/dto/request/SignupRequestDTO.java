@@ -1,13 +1,16 @@
 package com.cloneinter.backend.dto.request;
 
+import jakarta.validation.constraints.NotEmpty;
 import jakarta.validation.constraints.NotNull;
 
 public record SignupRequestDTO(
-        @NotNull
+        @NotEmpty
         String username,
-        @NotNull
+        @NotEmpty
+        String nome,
+        @NotEmpty
         String senha,
-        @NotNull
+        @NotEmpty
         String confirmar
 ) {
 }

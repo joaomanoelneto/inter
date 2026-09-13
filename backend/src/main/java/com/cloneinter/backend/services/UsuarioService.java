@@ -47,6 +47,7 @@ public class UsuarioService {
         usuario.setUsername(signupDTO.username());
         usuario.setPassword(hashPass);
         usuario.setTipo(TipoUsuarioEnum.user);
+        usuario.setNome(signupDTO.nome());
         usuario.setSaldo(0.0);
         return repository.save(usuario);
     }
@@ -62,5 +63,13 @@ public class UsuarioService {
                 usuario.getSaldo(),
                 usuario.getChaves().stream().map(chave -> new ChaveResponseDTO(chave.getTipo(), chave.getChave())).toList()
         );
+    }
+
+    public Usuario buscarPorChave(String chave) {
+        return repository.findByChaves(chave)
+                .orElseThrow(() -> new IllegalArgumentException("Nenhum usuario encontrado!"));
+    }
+    public void atualizar(Usuario usuario) {
+        repository.save(usuario);
     }
 }

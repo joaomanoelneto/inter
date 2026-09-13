@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import Input from "../components/form/Input";
 import styles from '../css/Signup.module.css'
 import Button from "../components/form/Button";
@@ -10,9 +10,12 @@ export default function Signup() {
     const [username, setUsername] = useState("")
     const [senha, setSenha] = useState("")
     const [confirmar, setConfirmar] = useState("")
-
+    const navigate = useNavigate()
     const enviar = (e) => {
         e.preventDefault()
+        if (nome == '' || username == '' || senha == '' || confirmar == '' || senha !== confirmar) {
+            return
+        }
         api.post("http://localhost:8080/auth/signup",
             {
                 nome: nome,
@@ -21,7 +24,7 @@ export default function Signup() {
                 confirmar: confirmar
             }
         )
-        .then(response => navigation.navigate("/login/"))
+        .then(response => navigate("/login"))
         .catch(erro => console.error(erro))
     }
 

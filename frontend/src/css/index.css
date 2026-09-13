@@ -16,10 +16,20 @@ body {
 }
 .back {
     position: absolute;
-    top: -62px;
-    left: 50%;
+    top: 10px;
+    left: 49%;
     width: 100%;
     transform: translateX(-50%);
     z-index: -1;
-    opacity: 1
+    opacity: 0
+}
+.divCor {
+    position: fixed;
+    top: 0px;
+    left: 50%;
+    width: 100%;
+    min-height: 100dvh;
+    transform: translateX(-50%);
+    z-index: -1;
+    opacity: 0
 }

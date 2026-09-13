@@ -20,5 +20,6 @@ public class Chave {
     @JoinColumn(name = "usuario_id")
     private Usuario usuario;
     private String chave;
+    @Enumerated(EnumType.STRING)
     private TiposChaves tipo;
 }

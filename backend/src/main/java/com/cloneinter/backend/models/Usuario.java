@@ -22,6 +22,7 @@ public class Usuario implements UserDetails {
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
     private UUID id;
+    private String nome;
     private String username;
     private String password;
     @OneToMany(mappedBy = "usuario", fetch = FetchType.EAGER)

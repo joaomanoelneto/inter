@@ -4,10 +4,11 @@ import Input from '../components/form/Input'
 import Button from '../components/form/Button'
 import api, { authAPi } from '../api'
 import Icons from '../components/generic/Icons'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import LinkCustom from '../components/generic/LinkCustom'
 
 export default function Login() {
+    const navigate = useNavigate()
     const [senha, setSenha] = useState('')
     const [username, setUsername] = useState('')
     const valid = senha.length > 4
@@ -19,7 +20,7 @@ export default function Login() {
         })
         .then(response => {
             localStorage.setItem("token", response.data.token)
-            navigation.navigate("/")
+            navigate("/")
         })
         .catch(erro => console.error(erro))
     }
