@@ -125,3 +125,130 @@
     background-color: #333;
     color: #52565c;
 }
+.saldoConta {
+    width: 100%;
+    padding: 1.25rem;
+    border: 1px solid #333;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-direction: row;
+    border-radius: 0.5rem;
+}
+.saldoConta div {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    gap: 0.2rem;
+}
+.saldoConta i {
+    font-size: 1.5rem;
+    color: #f16c05;
+    margin-left: 2rem;
+}
+.oculto {
+    background-color: #1e2327;
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    padding-right: 4rem;
+    border-radius: 0.5rem;
+    left: 0px;
+}
+.divOculto {
+    position: relative;
+    display: flex;
+    flex-direction: row;
+    justify-content: start;
+}
+
+.valorPix {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    align-items: center;
+    color: #f16c05;
+    font-weight: 600;
+    font-size: 2.5rem;
+    margin: 2rem 0;
+    border-bottom: 2px solid #333;
+    text-align: center;
+}
+.valorPix input {
+    background-color: transparent;
+    border: none;
+    outline: none;
+    color: #f16c05;
+    font-size: inherit;
+    font-weight: inherit;
+    max-width: 8rem;
+    text-align: inherit;
+}
+.payTo {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+}
+.payTo h2 {
+    margin: 0;
+}
+.gerenciar {
+    border: 1px solid #333;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    border-radius: 0.5rem;
+    padding: 1rem;
+    flex-direction: column;
+}
+.gerenciar > span {
+    margin-right: auto;
+    font-weight: 500;
+    width: 100%;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #333;
+}
+.gerenciar > section {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.gerenciar > section > div {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+    flex-direction: row;
+    gap: 1rem;
+    margin: 1rem 0;
+}
+.gerenciar > section > div i {
+    padding: 0.5rem;
+    aspect-ratio: 1;
+    background-color: #00b057;
+    border-radius: 100rem;
+}
+.gerenciar > section > div > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+.gerenciar > section > div span {
+    color: #ccc;
+}
+.copiarChave {
+    font-weight: 500;
+    color: #f16c05 !important;
+    cursor: pointer;
+    transition: all 0.1s ease-in-out;
+}
+.copiarChave:active {
+    color: #00b057 !important;
+}
+.tipoChaveSpan {
+    color: #fff !important;
+    font-weight: 500;
+}

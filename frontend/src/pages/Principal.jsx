@@ -12,14 +12,14 @@ import Porquinho from '../assets/porquinho.png'
 
 export default function Principal() {
     const [posts, setPosts] = useState([
-        {
-            dono: {
-                nome: "Inter shop",
-                username: "@intershop",
-                verificado: true
-            },
-            conteudo: "Chegou o super 7 no Inter shop \n É sua chance de aproveitar"
-        }
+        // {
+        //     dono: {
+        //         nome: "Inter shop",
+        //         username: "@intershop",
+        //         verificado: true
+        //     },
+        //     conteudo: "Chegou o super 7 no Inter shop \n É sua chance de aproveitar"
+        // }
     ])
     const [user, setUser] = useState()
     useEffect(() => {
@@ -62,7 +62,7 @@ export default function Principal() {
                     <img src={Porquinho} className={styles.porquinho} />
                 </div>
                 <div className={styles.posts}>
-                    {posts.map(post => (<><Post /></>))}
+                    {posts.length > 0 && posts.map(post => (<><Post /></>))}
                 </div>
             </section>}
         </Home>

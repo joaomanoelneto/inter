@@ -1,8 +1,7 @@
 import { useState } from "react"
 import { authAPi } from "../../api"
-import styles from '../../css/Pix.module.css'
 
-export default function Segunda({setEtapa, setDestino}) {
+export default function Segunda({styles, setEtapa, setDestino}) {
     const [chave, setChave] = useState("")
     const [conteudo, setConteudo] = useState("Continuar")
     const [disabled, setDisabled] = useState(!conteudo === "Continuar")

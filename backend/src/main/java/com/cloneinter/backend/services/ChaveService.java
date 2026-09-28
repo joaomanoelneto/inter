@@ -4,6 +4,7 @@ import com.cloneinter.backend.dto.request.CriarChaveDTO;
 import com.cloneinter.backend.models.Chave;
 import com.cloneinter.backend.models.Usuario;
 import com.cloneinter.backend.repositories.ChaveRepository;
+import jakarta.validation.constraints.NotEmpty;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -11,7 +12,6 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class ChaveService {
     private final ChaveRepository repository;
-    private final UsuarioService usuarioService;
 
     public Usuario obterUsuarioPorChave(String chave) {
         Chave find = repository.findByChave(chave)
@@ -28,7 +28,6 @@ public class ChaveService {
         chave.setTipo(dto.tipo());
         chave.setUsuario(usuario);
         usuario.getChaves().add(chave);
-        usuarioService.atualizar(usuario);
         return repository.save(chave);
     }
 }

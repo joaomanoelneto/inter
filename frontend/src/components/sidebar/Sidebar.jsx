@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import styles from '../../css/Sidebar.module.css'
 export default function Sidebar({className, select}) {
     
@@ -10,7 +11,7 @@ export default function Sidebar({className, select}) {
     return (
         <section className={styles.componente} >
             <div className={`${styles.main} ${className ?? ''}`}>
-                <img src="/logo.png" className={styles.logo}/>
+                <Link to="/"><img src="/logo.png" className={styles.logo}/></Link>
             <ol>
                 <li className={verSelect('home')}><i className="bx bx-home"></i> Inicio</li>
                 <li className={verSelect('invest')}><i className="bx bx-line-chart"></i>Invest</li>

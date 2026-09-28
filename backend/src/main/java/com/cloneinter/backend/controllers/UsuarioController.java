@@ -2,7 +2,6 @@ package com.cloneinter.backend.controllers;
 
 import com.cloneinter.backend.dto.request.CriarChaveDTO;
 import com.cloneinter.backend.dto.response.UserResponseDTO;
-import com.cloneinter.backend.models.Chave;
 import com.cloneinter.backend.models.Usuario;
 import com.cloneinter.backend.services.ChaveService;
 import com.cloneinter.backend.services.UsuarioService;

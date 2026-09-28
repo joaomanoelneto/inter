@@ -1,6 +1,7 @@
 package com.cloneinter.backend.services;
 
 import com.cloneinter.backend.dto.request.LoginRequestDTO;
+import com.cloneinter.backend.dto.request.PayRequestDTO;
 import com.cloneinter.backend.dto.request.SignupRequestDTO;
 import com.cloneinter.backend.dto.response.ChaveResponseDTO;
 import com.cloneinter.backend.dto.response.UserResponseDTO;
@@ -15,6 +16,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Objects;
 import java.util.Optional;
@@ -26,6 +28,7 @@ public class UsuarioService {
     private final UsuarioRepository repository;
     private final TokenService tokenService;
     private final PasswordEncoder passwordEncoder;
+    private final ChaveService chaveService;
 
 
     public String loginPorDTO(LoginRequestDTO loginDTO) {
@@ -70,6 +73,17 @@ public class UsuarioService {
                 .orElseThrow(() -> new IllegalArgumentException("Nenhum usuario encontrado!"));
     }
     public void atualizar(Usuario usuario) {
+        repository.save(usuario);
+    }
+
+    public void pagarPorDto(PayRequestDTO dto, Usuario remetente) {
+        Usuario usuario = chaveService.obterUsuarioPorChave(dto.chave());
+        if (remetente.getSaldo() < dto.valor()) {
+            throw new IllegalArgumentException("Saldo insuficiente");
+        }
+        remetente.setSaldo(remetente.getSaldo() - dto.valor());
+        usuario.setSaldo(usuario.getSaldo() + dto.valor());
+        repository.save(remetente);
         repository.save(usuario);
     }
 }

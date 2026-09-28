@@ -16,7 +16,7 @@ export default function Signup() {
         if (nome == '' || username == '' || senha == '' || confirmar == '' || senha !== confirmar) {
             return
         }
-        api.post("http://localhost:8080/auth/signup",
+        api.post("http://192.168.3.249.:8080/auth/signup",
             {
                 nome: nome,
                 username: username,
